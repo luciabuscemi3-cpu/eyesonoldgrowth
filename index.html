@@ -8,10 +8,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
-  <style>/* Eyes on Old Growth */
+  <style>/
 
 :root {
-  /* Brand colours */
   --cream:  #FEFACA;
   --yellow: #FFE65D;
   --orange: #FFAA02;
@@ -48,7 +47,6 @@ textarea:focus-visible, summary:focus-visible { outline: 3px solid var(--black);
   font-weight: 500; font-size: .8rem; letter-spacing: .1em; text-transform: uppercase;
 }
 
-/* ---------- NAV ---------- */
 nav {
   position: fixed; top: 0; left: 0; right: 0; z-index: 100;
   display: flex; align-items: center; justify-content: space-between;
@@ -65,7 +63,6 @@ nav {
 .nav-links a.nav-cta { background: var(--orange); color: var(--black); padding: .5rem 1.1rem; border-radius: 3px; font-weight: 700; text-decoration: none; }
 .nav-links a.nav-cta:hover { background: var(--yellow); }
 
-/* ---------- BUTTONS ---------- */
 .btn-primary {
   display: inline-block; background: var(--orange); color: var(--black);
   text-decoration: none; font-weight: 700; font-size: 1rem;
@@ -81,7 +78,6 @@ nav {
 button.btn-primary { cursor: pointer; font-family: inherit; }
 button.btn-primary:disabled { opacity: .6; cursor: wait; }
 
-/* ---------- FOOTER ---------- */
 footer { background: var(--cream); border-top: 3px solid var(--orange); padding: 2rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
 .footer-logo { display: flex; align-items: center; gap: .7rem; color: var(--black); }
 .footer-logo img { height: 2.9rem; width: 2.9rem; display: block; }
@@ -90,14 +86,12 @@ footer { background: var(--cream); border-top: 3px solid var(--orange); padding:
 .footer-links a:hover { text-decoration: underline; text-decoration-color: var(--orange); text-decoration-thickness: 2px; text-underline-offset: 4px; }
 .footer-copy { color: var(--black); font-size: .85rem; width: 100%; text-align: center; }
 
-/* ---------- PAGE HEADER (all inner pages) ---------- */
 .page-header { position: relative; overflow: hidden; background: var(--cream); padding: 8rem 2rem 3.5rem; border-bottom: 1px solid var(--sage); }
 .page-header > *:not(.sunburst) { position: relative; z-index: 1; }
 .page-header h1 { font-size: clamp(2.1rem, 4.5vw, 3rem); color: var(--black); margin-bottom: .8rem; }
 .page-header p { color: var(--black); max-width: 620px; }
 .sunburst { position: absolute; right: 5%; bottom: -2px; width: min(380px, 38%); height: auto; z-index: 0; }
 
-/* ---------- HOME: HERO ---------- */
 .hero { position: relative; height: 100vh; min-height: 560px; overflow: hidden; background: var(--white); }
 .hero-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; }
 .hero-content { position: absolute; left: 2rem; bottom: 2.5rem; max-width: 520px; background: var(--cream); padding: 1.8rem 2rem; border-radius: 3px; border-left: 6px solid var(--orange); }
@@ -105,19 +99,16 @@ footer { background: var(--cream); border-top: 3px solid var(--orange); padding:
 .hero h1 { font-size: clamp(2rem, 4.5vw, 3.2rem); color: var(--black); margin-bottom: 1.2rem; }
 .hero-actions { display: flex; gap: .8rem; flex-wrap: wrap; }
 
-/* ---------- HOME: MISSION + VISION ---------- */
 .mission-band { background: var(--yellow); padding: 3.5rem 2rem; display: grid; grid-template-columns: 1fr 3px 1fr; gap: 3rem; align-items: start; }
 .mission-divider { background: var(--orange); align-self: stretch; }
 .mission-label { color: var(--black); margin-bottom: .5rem; }
 .mission-block h2 { font-size: 1.6rem; line-height: 1.3; font-weight: 500; color: var(--black); letter-spacing: -0.01em; }
 .mission-block p { color: var(--black); }
 
-/* ---------- HOME: STATS ---------- */
 .stats-band { background: var(--white); border-bottom: 1px solid var(--sage); padding: 2.5rem 2rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 2rem; text-align: center; }
 .stat-number { font-weight: 700; font-size: 2.8rem; color: var(--black); display: block; line-height: 1.1; letter-spacing: -0.02em; }
 .stat-label { font-size: .95rem; color: var(--black); margin-top: .2rem; }
 
-/* ---------- SECTIONS ---------- */
 section { padding: 4.5rem 2rem; }
 .section-eyebrow { color: var(--deep-teal); margin-bottom: .5rem; }
 .section-title { font-size: clamp(1.8rem, 3.2vw, 2.4rem); color: var(--black); max-width: 600px; margin-bottom: 1.2rem; }
