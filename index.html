@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="photos/logo.png">
+  <title>Eyes on Old Growth | Protecting BC's Ancient Forests</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,500;0,700;1,400&family=Simonetta:wght@900&display=swap" rel="stylesheet">
+  <style>
+
+:root {
+  
+  --cream:  #FEFACA;
+  --yellow: #FFE65D;
+  --orange: #FFAA02;
+
+  --leaf:  #B4BE8C;
+  --lime:  #D9D054;
+  --olive: #A2AB53;
+  --brick:     #A6492E;
+
+  --black: #000000;
+  --white: #FFFFFF;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Roboto', system-ui, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  background: var(--white);
+  color: var(--black);
+  overflow-x: hidden;
+  hyphens: none;
+}
+h1, h2, h3 { font-weight: 700; line-height: 1.15; letter-spacing: -0.01em; }
+button { font-family: inherit; }
+a { color: var(--black); text-decoration: underline; text-decoration-color: var(--orange); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+a:hover { text-decoration-color: var(--black); }
+a:focus-visible, button:focus-visible, input:focus-visible,
+textarea:focus-visible, summary:focus-visible { outline: 3px solid var(--black); outline-offset: 2px; }
+[hidden] { display: none !important; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+.mission-label, .section-eyebrow, .hero-eyebrow, .badge {
+  font-weight: 500; font-size: .8rem; letter-spacing: .1em; text-transform: uppercase;
+}
+
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: .6rem 2rem;
+  background: var(--cream);
+  border-bottom: 3px solid var(--orange);
+}
+.nav-logo { display: flex; align-items: center; gap: .7rem; color: var(--black); text-decoration: none; }
+.nav-logo img { height: 2.9rem; width: 2.9rem; display: block; }
+.wordmark { font-weight: 700; font-size: 1.1rem; line-height: 1.05; letter-spacing: -0.01em; }
+.nav-links { display: flex; gap: 1.5rem; list-style: none; align-items: center; }
+.nav-links a { color: var(--black); text-decoration: none; font-weight: 500; font-size: 1rem; }
+.nav-links a:hover, .nav-links a.active { text-decoration: underline; text-decoration-thickness: 3px; text-decoration-color: var(--orange); text-underline-offset: 8px; }
+.nav-links a.nav-cta { background: var(--orange); color: var(--black); padding: .5rem 1.1rem; border-radius: 3px; font-weight: 700; text-decoration: none; }
+.nav-links a.nav-cta:hover { background: var(--yellow); }
+
+.btn-primary {
+  display: inline-block; background: var(--orange); color: var(--black);
+  text-decoration: none; font-weight: 700; font-size: 1rem;
+  padding: .8rem 1.6rem; border-radius: 3px; border: 2px solid var(--orange);
+}
+.btn-primary:hover { background: var(--yellow); border-color: var(--yellow); }
+.btn-secondary, .btn-outline {
+  display: inline-block; background: transparent; border: 2px solid var(--black); color: var(--black);
+  text-decoration: none; font-family: inherit; font-weight: 700; font-size: 1rem;
+  padding: .8rem 1.6rem; border-radius: 3px; cursor: pointer;
+}
+.btn-secondary:hover, .btn-outline:hover { background: var(--black); color: var(--cream); }
+button.btn-primary { cursor: pointer; font-family: inherit; }
+button.btn-primary:disabled { opacity: .6; cursor: wait; }
+
+footer { background: var(--olive); border-top: 3px solid var(--orange); padding: 2rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
+.footer-logo { display: flex; align-items: center; gap: .7rem; color: var(--black); }
+.footer-logo img { height: 2.9rem; width: 2.9rem; display: block; }
+.footer-links { display: flex; gap: 1.5rem; list-style: none; flex-wrap: wrap; }
+.footer-links a { color: var(--black); text-decoration: none; font-weight: 500; font-size: .95rem; }
+.footer-links a:hover { text-decoration: underline; text-decoration-color: var(--orange); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.footer-copy { color: var(--black); font-size: .85rem; width: 100%; text-align: center; }
+
+.page-header { position: relative; overflow: hidden; background: var(--cream); padding: 8rem 2rem 3.5rem; border-bottom: 4px solid var(--olive); }
+.page-header > *:not(.sunburst) { position: relative; z-index: 1; }
+.page-header h1 { font-size: clamp(2.1rem, 4.5vw, 3rem); color: var(--black); margin-bottom: .8rem; }
+.page-header p { color: var(--black); max-width: 620px; }
+.sunburst { position: absolute; right: 5%; bottom: -2px; width: min(380px, 38%); height: auto; z-index: 0; }
+
+.hero { position: relative; height: 100vh; min-height: 560px; overflow: hidden; background: var(--white); }
+.hero-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; }
+.hero-content { position: absolute; left: 2rem; bottom: 2.5rem; max-width: 520px; background: var(--cream); padding: 1.8rem 2rem; border-radius: 3px; border-left: 6px solid var(--orange); }
+.hero-eyebrow { color: var(--black); margin-bottom: .4rem; }
+.hero h1 { font-size: clamp(2rem, 4.5vw, 3.2rem); color: var(--black); margin-bottom: 1.2rem; }
+.hero-actions { display: flex; gap: .8rem; flex-wrap: wrap; }
+
+.mission-band { background: var(--yellow); padding: 3.5rem 2rem; display: grid; grid-template-columns: 1fr 3px 1fr; gap: 3rem; align-items: start; }
+.mission-divider { background: var(--orange); align-self: stretch; }
+.mission-label { color: var(--black); margin-bottom: .5rem; }
+.mission-block h2 { font-size: 1.6rem; line-height: 1.3; font-weight: 500; color: var(--black); letter-spacing: -0.01em; }
+.mission-block p { color: var(--black); }
+
+.stats-band { background: var(--leaf); padding: 2.5rem 2rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 2rem; text-align: center; }
+.stat-number { font-weight: 700; font-size: 2.8rem; color: var(--black); display: block; line-height: 1.1; letter-spacing: -0.02em; }
+.stat-label { font-size: .95rem; color: var(--black); margin-top: .2rem; }
+
+section { padding: 4.5rem 2rem; }
+.section-eyebrow { color: var(--black); margin-bottom: .5rem; }
+.section-title { font-size: clamp(1.8rem, 3.2vw, 2.4rem); color: var(--black); max-width: 600px; margin-bottom: 1.2rem; }
+
+.issue { background: var(--cream); display: grid; grid-template-columns: 1fr 1fr; gap: 3.5rem; align-items: center; }
+.issue-image { position: relative; }
+.issue-image img { width: 100%; height: 520px; object-fit: cover; object-position: center top; display: block; }
+.issue-text p { margin-bottom: 1rem; max-width: 62ch; }
+
+.valley-shot { height: 400px; overflow: hidden; position: relative; }
+.valley-shot img { width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; }
+
+.how-we-work { background: var(--white); }
+.intro-grid { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2.5rem; align-items: end; margin-bottom: 2rem; }
+.pillars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; }
+.pillar { background: var(--cream); border: 1px solid var(--leaf); border-top: 4px solid var(--orange); padding: 1.2rem 1.3rem; border-radius: 3px; }
+.pillar p { font-size: .98rem; line-height: 1.55; }
+.pillar h3 { font-size: 1.15rem; color: var(--black); margin-bottom: .4rem; }
+
+.photo-strip { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: .4rem; height: 420px; background: var(--white); }
+.photo-strip-item { overflow: hidden; }
+.photo-strip-item img { width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; }
+
+.take-action { background: var(--lime); }
+.take-action .section-intro { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: end; margin-bottom: 2.5rem; }
+.action-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.2rem; }
+.action-card { background: var(--white); border: 1px solid var(--olive); border-radius: 3px; padding: 1.5rem; text-decoration: none; color: inherit; display: block; }
+.action-card:hover { border-color: var(--black); box-shadow: 0 0 0 1px var(--black); }
+.action-card h3 { font-size: 1.15rem; color: var(--black); margin-bottom: .4rem; }
+.action-card-link { display: inline-block; margin-top: .8rem; font-weight: 700; color: var(--black); text-decoration: underline; text-decoration-color: var(--orange); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+
+.newsletter { background: var(--cream); text-align: center; padding: 2.2rem 2rem 2rem; }
+.newsletter .section-title { font-size: 1.7rem; margin: 0 auto .3rem; }
+.newsletter p { max-width: 480px; margin: 0 auto 1rem; }
+.newsletter-form { display: flex; max-width: 440px; margin: 0 auto; }
+.newsletter-form input { flex: 1; padding: .8rem 1rem; border: 2px solid var(--black); border-right: none; background: var(--white); color: var(--black); font-family: inherit; font-size: 1rem; border-radius: 3px 0 0 3px; }
+.newsletter-form button { background: var(--black); color: var(--cream); border: 2px solid var(--black); padding: .8rem 1.4rem; font-weight: 700; font-size: 1rem; cursor: pointer; border-radius: 0 3px 3px 0; }
+.newsletter-form button:hover { background: var(--white); color: var(--black); }
+
+.events { background: var(--white); padding: 3rem 2rem 5rem; display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 2.5rem; align-items: start; }
+.calendar { background: var(--cream); border: 1px solid var(--leaf); border-top: 4px solid var(--orange); border-radius: 3px; padding: 1.5rem; position: sticky; top: 6.5rem; }
+.cal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem; }
+.cal-head h2 { font-size: 1.5rem; color: var(--black); }
+.cal-nav { display: flex; gap: .4rem; }
+.cal-nav button { background: var(--white); border: 2px solid var(--black); color: var(--black); width: 2.5rem; height: 2.5rem; border-radius: 3px; font-size: 1.2rem; cursor: pointer; }
+.cal-nav button:hover { background: var(--yellow); }
+.cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; }
+.cal-dow { font-size: .8rem; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; color: var(--black); text-align: center; padding: .4rem 0; }
+.cal-day { aspect-ratio: 1; min-height: 2.6rem; background: transparent; border: 2px solid transparent; border-radius: 3px; font-family: inherit; font-size: 1rem; color: var(--black); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .2rem; position: relative; padding: 0; }
+.cal-day.empty { visibility: hidden; }
+.cal-day.today { border-color: var(--black); }
+.cal-day.has-event { background: var(--orange); color: var(--black); font-weight: 700; cursor: pointer; }
+.cal-day.has-event::after { content: ''; width: 5px; height: 5px; border-radius: 50%; background: var(--black); }
+.cal-day.has-event:hover { background: var(--yellow); }
+.cal-day.has-event.selected { box-shadow: 0 0 0 3px var(--black) inset; }
+.cal-day.has-event.past { background: var(--lime); }
+.cal-day.has-event.past:hover { background: var(--cream); box-shadow: 0 0 0 2px var(--olive) inset; }
+.cal-day.has-event.past.selected { background: var(--lime); box-shadow: 0 0 0 3px var(--black) inset; }
+.cal-legend { margin-top: 1rem; font-size: .9rem; display: flex; align-items: center; gap: 1.4rem; flex-wrap: wrap; }
+.cal-legend span { display: flex; align-items: center; gap: .5rem; }
+.cal-legend i { width: .9rem; height: .9rem; border-radius: 2px; display: inline-block; }
+.cal-legend .l-up { background: var(--orange); }
+.cal-legend .l-past { background: var(--lime); }
+
+.event-panel h2 { font-size: 1.7rem; color: var(--black); margin-bottom: 1rem; }
+.event-panel h2.past-heading { margin-top: 2.5rem; }
+.event-card { background: var(--white); border: 1px solid var(--leaf); border-left: 6px solid var(--orange); border-radius: 3px; padding: 1.5rem; margin-bottom: 1.2rem; scroll-margin-top: 7rem; }
+.event-card.past { background: var(--cream); border-left-color: var(--lime); }
+.event-card.highlight { box-shadow: 0 0 0 3px var(--black); }
+.badge { display: inline-block; background: var(--lime); color: var(--black); padding: .1rem .6rem; border-radius: 3px; margin-bottom: .6rem; }
+.event-date { font-size: .95rem; font-weight: 700; color: var(--black); margin-bottom: .3rem; }
+.event-card h3 { font-size: 1.35rem; line-height: 1.2; color: var(--black); margin-bottom: .5rem; }
+.event-meta { font-size: .95rem; margin-bottom: 1rem; }
+.event-card .desc p { margin-bottom: .9rem; }
+.event-card .desc p:last-child { margin-bottom: 1.2rem; }
+.event-card.past .desc p:last-child { margin-bottom: 0; }
+.desc strong { font-weight: 700; }
+
+.mla-main { background: var(--white); padding: 3rem 2rem 5rem; }
+.mla-wrap { max-width: 760px; margin: 0 auto; }
+.step { background: var(--cream); border: 1px solid var(--leaf); border-top: 4px solid var(--orange); border-radius: 3px; padding: 1.5rem; margin-bottom: 1.2rem; }
+.step h2 { font-size: 1.4rem; color: var(--black); margin-bottom: .3rem; }
+.hint { color: var(--black); margin-bottom: 1rem; }
+.field { margin-bottom: 1rem; }
+.field label { display: block; font-weight: 700; margin-bottom: .3rem; }
+.field input[type=text], .field input[type=email], .field textarea { width: 100%; padding: .7rem .8rem; border: 2px solid var(--black); border-radius: 3px; font: inherit; background: var(--white); color: var(--black); }
+.field textarea { min-height: 16rem; line-height: 1.5; resize: vertical; }
+.inline { display: flex; gap: .6rem; flex-wrap: wrap; }
+.inline input { flex: 1; min-width: 9rem; max-width: 14rem; padding: .7rem .8rem; border: 2px solid var(--black); border-radius: 3px; font: inherit; background: var(--white); color: var(--black); text-transform: uppercase; }
+.status { margin-top: .8rem; }
+.status.error { color: var(--brick); font-weight: 700; }
+.mla-option { display: flex; gap: .8rem; align-items: flex-start; border: 1px solid var(--leaf); padding: 1rem; border-radius: 3px; margin-top: .7rem; background: var(--white); cursor: pointer; }
+.mla-option input { margin-top: .35rem; accent-color: var(--black); }
+.mla-option .nm { font-weight: 700; display: block; }
+.mla-option .sub { font-size: .95rem; display: block; }
+.mla-option.chosen { border-color: var(--black); box-shadow: 0 0 0 2px var(--orange); }
+.manual { margin-top: 1.3rem; border-top: 1px solid var(--leaf); padding-top: 1rem; }
+.manual summary { cursor: pointer; font-weight: 700; }
+.manual .field { margin-top: 1rem; }
+.check { display: flex; gap: .6rem; align-items: center; margin-bottom: 1.2rem; }
+.check input { accent-color: var(--black); width: 1.1rem; height: 1.1rem; }
+.actions { display: flex; gap: .8rem; flex-wrap: wrap; align-items: center; }
+.sent { margin-top: 1.2rem; background: var(--yellow); border-radius: 3px; padding: 1.2rem; }
+.sent h3 { font-size: 1.2rem; margin-bottom: .4rem; }
+.sent p { margin-bottom: .8rem; }
+.privacy { font-size: .92rem; }
+
+.donate-main, .camp-main { background: var(--white); padding: 3rem 2rem 5rem; }
+.camp-main { min-height: 40vh; }
+.donate-wrap, .camp-wrap { max-width: 760px; margin: 0 auto; }
+
+@media (max-width: 900px) {
+  .events { grid-template-columns: 1fr; padding: 2rem 1rem 3rem; }
+  .calendar { position: static; }
+}
+@media (max-width: 768px) {
+  nav { flex-direction: column; align-items: flex-start; gap: .4rem; padding: .6rem 1rem; }
+  .nav-links { flex-wrap: wrap; gap: .3rem 1rem; }
+  .nav-links a { font-size: .95rem; }
+  footer { flex-direction: column; text-align: center; }
+  .page-header { padding: 9rem 1rem 6rem; }
+  .sunburst { width: 150px; right: 1rem; }
+  .hero-content { left: 0; right: 0; bottom: 0; max-width: none; border-radius: 0; padding: 1.4rem 1rem; }
+  section { padding: 3rem 1rem; }
+  .mission-band { grid-template-columns: 1fr; padding: 2.5rem 1rem; gap: 1.5rem; }
+  .mission-divider { display: none; }
+  .issue { grid-template-columns: 1fr; gap: 1.5rem; }
+  .issue-image img { height: 320px; }
+  .valley-shot { height: 240px; }
+  .intro-grid { grid-template-columns: 1fr; gap: 1rem; }
+  .pillars { grid-template-columns: 1fr; }
+  .photo-strip { grid-template-columns: 1fr; height: auto; }
+  .photo-strip-item { height: 240px; }
+  .take-action .section-intro { grid-template-columns: 1fr; gap: 1rem; }
+  .stats-band { padding: 2rem 1rem; }
+  .newsletter { padding: 2rem 1rem 1.6rem; }
+  .newsletter-form { flex-direction: column; }
+  .newsletter-form input { border-right: 2px solid var(--black); border-bottom: none; border-radius: 3px 3px 0 0; }
+  .newsletter-form button { border-radius: 0 0 3px 3px; }
+  .calendar { padding: 1rem; }
+  .mla-main, .donate-main, .camp-main { padding: 2rem 1rem 3rem; }
+}
+
+.hp, .newsletter-form input.hp { position: absolute !important; left: -9999px !important; width: 1px !important; height: 1px !important; opacity: 0 !important; padding: 0 !important; border: 0 !important; }
+.status.ok { color: var(--black); font-weight: 700; }
+.newsletter .status { margin-top: .6rem; margin-bottom: 0; color: var(--black); font-weight: 700; }
+
+.modal-backdrop { position: fixed; inset: 0; z-index: 200; background: rgba(0,0,0,.6); display: flex; align-items: center; justify-content: center; padding: 1rem; }
+.modal { position: relative; background: var(--cream); border-top: 6px solid var(--orange); border-radius: 3px; max-width: 440px; width: 100%; padding: 2.2rem 1.8rem 1.8rem; }
+.modal h2 { font-size: 1.8rem; margin-bottom: .6rem; }
+.modal p { margin-bottom: 1rem; }
+.modal label { display: block; font-weight: 700; margin-bottom: .3rem; }
+.modal input[type=email] { width: 100%; padding: .75rem .8rem; border: 2px solid var(--black); border-radius: 3px; font: inherit; background: var(--white); color: var(--black); margin-bottom: 1rem; }
+.modal-close { position: absolute; top: .4rem; right: .5rem; width: 2.6rem; height: 2.6rem; background: none; border: 0; font-size: 2rem; line-height: 1; color: var(--black); cursor: pointer; }
+.modal-close:hover { background: var(--yellow); }
+.modal .status { margin: .8rem 0 0; }
+
+.event-actions { display: flex; gap: .8rem; flex-wrap: wrap; align-items: center; }
+.rsvp-panel { margin-top: 1.3rem; padding-top: 1.3rem; border-top: 1px solid var(--leaf); }
+.rsvp-panel iframe { width: 100%; height: 720px; border: 0; background: var(--white); }
+.rsvp-fallback { margin-top: .8rem; font-size: .95rem; }
+
+.camp-jump { display: flex; gap: .6rem 1.6rem; flex-wrap: wrap; margin-bottom: 2rem; }
+.camp-jump a { font-weight: 700; }
+.campaign { padding: 2.5rem 0; border-top: 4px solid var(--orange); scroll-margin-top: 6rem; }
+.campaign + .campaign { border-top-color: var(--olive); }
+.campaign h2 { font-size: clamp(1.7rem, 3vw, 2.3rem); margin-bottom: 1.2rem; }
+.campaign p { max-width: 62ch; }
+
+.camp-slots { display: grid; grid-template-columns: repeat(4, 1fr); gap: .6rem; margin-bottom: 1.5rem; }
+.camp-slot { position: relative; aspect-ratio: 4 / 3; background: var(--cream); border: 1px solid var(--leaf); display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.camp-slot span { font-size: 2rem; font-weight: 700; }
+.camp-slot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.text-box { background: var(--cream); border-left: 6px solid var(--orange); border-radius: 3px; padding: 1.4rem 1.6rem; }
+.text-box p { margin: 0; }
+.donate-wrap .text-box { margin-bottom: 1.5rem; }
+.photo-strip-3 { grid-template-columns: repeat(3, 1fr); height: 340px; }
+.page-photo { height: 300px; overflow: hidden; }
+.page-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+@media (max-width: 768px) {
+  .camp-slots { grid-template-columns: repeat(2, 1fr); }
+  .photo-strip-3 { grid-template-columns: 1fr; height: auto; }
+  .page-photo { height: 180px; }
+}
+@media (max-width: 600px) {
+  .modal { padding: 2rem 1.2rem 1.4rem; }
+}
+  .modal-wide { max-width: 560px; }
+.modal iframe { width: 100%; height: 440px; border: 0; background: var(--white); border-radius: 3px; }
+.news-fallback { font-size: .9rem; margin: .7rem 0 0; }
+.about { background: var(--white); }
+.about-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr); gap: 3rem; align-items: start; }
+.about-grid .section-title { margin-bottom: 0; }
+.about-grid p + p { margin-top: 1rem; }
+section[id] { scroll-margin-top: 4.5rem; }
+@media (max-width: 768px) {
+  .about-grid { grid-template-columns: 1fr; gap: 1rem; }
+}
+.nav-logo img, .footer-logo img { width: auto; max-width: 4.5rem; object-fit: contain; }
+.nav-toggle { display: none; background: none; border: 2px solid var(--black); border-radius: 3px; width: 2.6rem; height: 2.6rem; padding: 0; cursor: pointer; flex-direction: column; align-items: center; justify-content: center; gap: 5px; }
+.nav-toggle span { display: block; width: 1.3rem; height: 2px; background: var(--black); }
+@media (max-width: 768px) {
+  nav { flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0; padding: .5rem 1rem; }
+  .nav-logo img { height: 2.4rem; }
+  .wordmark { font-size: 1rem; }
+  .nav-toggle { display: flex; }
+  .nav-links { display: none; width: 100%; flex-direction: column; align-items: stretch; gap: 0; padding: .4rem 0 .7rem; }
+  nav.open .nav-links { display: flex; }
+  .nav-links li a { display: block; padding: .7rem 0; border-top: 1px solid var(--leaf); font-size: 1rem; text-underline-offset: 4px; }
+  .nav-links li:first-child a { border-top: 0; }
+  .nav-links a.nav-cta { margin-top: .6rem; text-align: center; border-top: 0; padding: .7rem 1rem; }
+  .page-header { padding: 6.5rem 1rem 4.5rem; }
+  .sunburst { width: 120px; right: 1rem; }
+  footer { padding: 1.6rem 1rem; gap: .8rem; }
+  .footer-links { justify-content: center; gap: .5rem 1.2rem; }
+  section[id] { scroll-margin-top: 5.5rem; }
+}
+h1, h2 { font-family: 'Simonetta', Georgia, serif; font-weight: 900; letter-spacing: 0; }
+.brand, .wordmark { font-family: 'Simonetta', Georgia, serif; font-weight: 900; letter-spacing: 0; }
+.mission-block h2 { font-family: 'Roboto', system-ui, sans-serif; font-weight: 500; letter-spacing: -0.01em; }
+@media (max-width: 768px) {
+  .stats-band { grid-template-columns: repeat(2, 1fr); gap: 1.6rem 1rem; }
+  .stat-item:last-child { grid-column: 1 / -1; }
+  .stat-label br { display: none; }
+}
+</style>
+</head>
+<body>
+
+  <nav>
+    <a href="index.html" class="nav-logo"><img src="photos/logo.png" alt=""><span class="wordmark">Eyes on<br>Old Growth</span></a>
+    <button type="button" class="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav-links"><span></span><span></span><span></span></button>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="index.html#about">About</a></li>
+      <li><a href="events.html">Events</a></li>
+      <li><a href="campaigns.html">Our Campaigns</a></li>
+      <li><a href="contact-mla.html">Contact Your MLA</a></li>
+      <li><a href="donate.html">Donate</a></li>
+      <li><a href="mailto:eyesonoldgrowthcommunications@proton.me?subject=Getting%20involved%20with%20Eyes%20on%20Old%20Growth" class="nav-cta">Get Involved</a></li>
+    </ul>
+  </nav>
+
+  <section class="hero">
+    <video class="hero-video" src="photos/BlackCreekDrone.mp4" poster="photos/aerialhoriz1.jpg" autoplay muted loop playsinline preload="auto"></video>
+    <div class="hero-content">
+      <p class="hero-eyebrow">British Columbia, Canada</p>
+      <h1><span class="brand">Eyes on Old Growth</span></h1>
+      <div class="hero-actions">
+        <a href="contact-mla.html" class="btn-primary">Contact Your MLA</a>
+        <a href="events.html" class="btn-secondary">See Upcoming Events</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="mission-band">
+    <div class="mission-block">
+      <p class="mission-label">Our Mission</p>
+      <h2>Connecting people and places in defense of BC's last ancient forests.</h2>
+    </div>
+    <div class="mission-divider"></div>
+    <div class="mission-block">
+      <p class="mission-label">Our Vision</p>
+      <p>To see an end to commercial logging of primary and old-growth forests and a just transition to sustainable forestry practices that serves both people and the land.</p>
+    </div>
+  </div>
+
+  <div class="stats-band">
+    <div class="stat-item">
+      <span class="stat-number">80%</span>
+      <p class="stat-label">of Vancouver Island's primary forests <br>have been clear-cut logged</p>
+    </div>
+    <div class="stat-item">
+      <span class="stat-number">1,000+</span>
+      <p class="stat-label">years old, some trees <br>in BC's forests</p>
+    </div>
+    <div class="stat-item">
+      <span class="stat-number">149</span>
+      <p class="stat-label">species at risk depend <br>on old-growth habitat</p>
+    </div>
+  </div>
+
+  <section class="about" id="about">
+    <div class="about-grid">
+      <h2 class="section-title">What is <span class="brand">Eyes on Old Growth</span>?</h2>
+      <div>
+        <p><span class="brand">Eyes On Old Growth</span> aims to connect grassroots resistance, scientific knowledge, and political action to transform the systems driving old-growth logging.</p>
+        <p>Through education, formations, advocacy and resource building, we empower people and communities to become advocates for their local old-growth forests. Old-growth logging is not inevitable. The systems that sustain it can change, and so can the future of our forests. Together, we can be the <span class="brand">Eyes on Old Growth</span> and ensure these ancient ecosystems have a voice.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="issue">
+    <div class="issue-image">
+      <img src="photos/loggingvert1.jpeg" alt="Logging in a B.C. forest" loading="lazy">
+    </div>
+    <div class="issue-text">
+      <h2 class="section-title">Why does it matter?</h2>
+      <p>British Columbia’s ecosystems are more at risk than ever. Every day over 200 acres of old growth forest are logged. These untouched ecosystems will never grow back.</p>
+      <p>British Columbia was once blanketed in vast, ancient forests, rich with life and biodiversity. Today, 80% of Vancouver Islands’ primary forests have been logged, parcelled in small patches surrounded by forest farms and clearcuts. This destruction needs to stop- the greed and short term profit need to be replaced by a vision. At EOOG, we believe that old growth forests are worth more standing. We encourage the transition towards sustainable forestry, eco-tourism, and Indigenous stewardship.</p>
+      <a href="#how-we-work" class="btn-primary" style="margin-top:1.2rem;">About Our Work</a>
+    </div>
+  </section>
+
+  <div class="valley-shot">
+    <img src="photos/foresthoriz1.jpeg" alt="Forest in British Columbia" loading="lazy">
+  </div>
+
+  <section class="how-we-work" id="how-we-work">
+    <div class="intro-grid">
+      <h2 class="section-title">How We Work</h2>
+      <p>Through collaboration, resourcing and networking, we support efforts to protect old-growth forests, educate about why this is vital, and support efforts to change forest policy so old growth is removed from industrial and commercial forestry. We give people the tools to understand why protection is urgent, and we connect the impacts to climate change.</p>
+    </div>
+    <div class="pillars">
+      <div class="pillar">
+        <h3>Education</h3>
+        <p>Making and sharing training and educational materials and tools; Legal literacy and knowing your rights; Mapping what is at risk; Promoting information about non-violent civil disobedience.</p>
+      </div>
+      <div class="pillar">
+        <h3>Training &amp; Workshops</h3>
+        <p>We host workshops that trains participants with skills to advocate and take action, and information on how to live in and run a bush camp, non-violence and de-escalation, climbing workshops and how to rig a tree sit.</p>
+      </div>
+      <div class="pillar">
+        <h3>Advocate</h3>
+        <p>We coordinate with other nonprofits, educational institutions, and partners to conduct research projects that promote knowledge of old-growth forests and logging in British Columbia.</p>
+      </div>
+      <div class="pillar">
+        <h3>Agitate</h3>
+        <p>Learning how to inform others about what is happening in the logging, workshops and networking in communities, and giving people skills and knowledge to use in their own communities.</p>
+      </div>
+      <div class="pillar">
+        <h3>Resources</h3>
+        <p>We provide workshops and training for blockades and other direct action movements to end old-growth logging, such as providing material support of tools and media.</p>
+      </div>
+      <div class="pillar">
+        <h3>Support</h3>
+        <p>We support direct action to stop old-growth logging in British Columbia. Whether it is through material support, technical training, or advocacy assistance, we support other individual and organizational efforts.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="photo-strip">
+    <div class="photo-strip-item"><img src="photos/foresthoriz2.jpeg" alt="Old-growth forest" loading="lazy"></div>
+    <div class="photo-strip-item"><img src="photos/treevert1.jpeg" alt="A large old-growth tree" loading="lazy"></div>
+    <div class="photo-strip-item"><img src="photos/treevert2.jpeg" alt="A large old-growth tree" loading="lazy"></div>
+    <div class="photo-strip-item"><img src="photos/aerialvert1.jpg" alt="Aerial view of forest" loading="lazy"></div>
+  </div>
+
+  <section class="take-action">
+    <div class="section-intro">
+      <div>
+        <h2 class="section-title">Get Involved</h2>
+      </div>
+      <p>There are many ways to make a difference. From writing to your MLA, to joining a monitoring patrol, to sharing the issue with people you know.</p>
+    </div>
+    <div class="action-cards">
+      <a href="contact-mla.html" class="action-card">
+        <h3>Contact Your MLA</h3>
+        <p>Find your Member of the Legislative Assembly and send them a letter asking for protection of old-growth forests.</p>
+        <span class="action-card-link">Write to your MLA</span>
+      </a>
+      <a href="events.html" class="action-card">
+        <h3>Join an Event</h3>
+        <p>Come to a workshop, training, or gathering. Learn to document what's happening on the ground and meet others in the movement.</p>
+        <span class="action-card-link">See events</span>
+      </a>
+      <a href="campaigns.html" class="action-card">
+        <h3>Our Campaigns</h3>
+        <p>Read about the campaigns we are running to protect specific forests.</p>
+        <span class="action-card-link">See our campaigns</span>
+      </a>
+      <a href="mailto:eyesonoldgrowthcommunications@proton.me?subject=Getting%20involved%20with%20Eyes%20on%20Old%20Growth" class="action-card">
+        <h3>Get Involved</h3>
+        <p>Volunteer, donate, or join a monitoring team. Every bit of support helps protect what little remains.</p>
+        <span class="action-card-link">Get involved</span>
+      </a>
+    </div>
+  </section>
+
+  <div class="photo-strip photo-strip-3">
+    <div class="photo-strip-item"><img src="photos/foresthoriz4.jpeg" alt="Forest in British Columbia" loading="lazy"></div>
+    <div class="photo-strip-item"><img src="photos/treehoriz2.jpeg" alt="A large old-growth tree" loading="lazy"></div>
+    <div class="photo-strip-item"><img src="photos/logginghoriz2.jpeg" alt="Logging in a B.C. forest" loading="lazy"></div>
+  </div>
+
+  <section class="newsletter">
+    <h2 class="section-title">Stay Informed</h2>
+    <p>Sign up for updates from <span class="brand">Eyes on Old Growth</span>.</p>
+    <button type="button" class="btn-primary" data-open-news>Sign up for updates</button>
+  </section>
+
+  <footer>
+    <div class="footer-logo"><img src="photos/logo.png" alt=""><span class="wordmark">Eyes on<br>Old Growth</span></div>
+    <ul class="footer-links">
+      <li><a href="index.html#about">About</a></li>
+      <li><a href="events.html">Events</a></li>
+      <li><a href="campaigns.html">Our Campaigns</a></li>
+      <li><a href="contact-mla.html">Contact Your MLA</a></li>
+      <li><a href="donate.html">Donate</a></li>
+      <li><a href="mailto:eyesonoldgrowthcommunications@proton.me?subject=Getting%20involved%20with%20Eyes%20on%20Old%20Growth">Get Involved</a></li>
+    </ul>
+    <p class="footer-copy">© 2026 <span class="brand">Eyes on Old Growth</span>. Protecting British Columbia's ancient forests.</p>
+  </footer>
+
+
+  <div class="modal-backdrop" id="news-modal" hidden>
+    <div class="modal modal-wide" role="dialog" aria-modal="true" aria-labelledby="news-title">
+      <button type="button" class="modal-close" id="news-close" aria-label="Close">&times;</button>
+      <h2 id="news-title">Stay informed</h2>
+      <p>Get updates on events, campaigns, and ways to help protect old-growth forests.</p>
+      <iframe id="news-frame" title="Newsletter sign-up" data-src="https://cryptpad.fr/form/#/2/form/view/oOvdrYS8+RpiXZd12IfIOVi3Nis4KqimKRBrYpt7JZk/embed/" loading="lazy"></iframe>
+      <p class="news-fallback">If the form does not load, <a href="https://cryptpad.fr/form/#/2/form/view/oOvdrYS8+RpiXZd12IfIOVi3Nis4KqimKRBrYpt7JZk/" target="_blank" rel="noopener">open it in a new tab</a>.</p>
+    </div>
+  </div>
+
+  <script>
+    const NEWS_KEY = 'eoog-newsletter';
+    const newsRead = () => { try { return JSON.parse(localStorage.getItem(NEWS_KEY) || '{}'); } catch (e) { return {}; } };
+    const newsWrite = o => { try { localStorage.setItem(NEWS_KEY, JSON.stringify(Object.assign(newsRead(), o))); } catch (e) {} };
+
+    const modal = document.getElementById('news-modal');
+    const newsFrame = document.getElementById('news-frame');
+    let lastFocus = null, autoTimer = null;
+
+    function openNews() {
+      if (!modal.hidden) return;
+      lastFocus = document.activeElement;
+      if (!newsFrame.getAttribute('src')) newsFrame.setAttribute('src', newsFrame.dataset.src);
+      modal.hidden = false;
+      document.getElementById('news-close').focus();
+    }
+    function closeNews() {
+      modal.hidden = true;
+      clearTimeout(autoTimer);
+      newsWrite({ dismissedAt: Date.now() });
+      if (lastFocus && lastFocus.focus) lastFocus.focus();
+    }
+    document.getElementById('news-close').addEventListener('click', closeNews);
+    modal.addEventListener('click', e => { if (e.target === modal) closeNews(); });
+    document.addEventListener('keydown', e => {
+      if (!modal.hidden && e.key === 'Escape') closeNews();
+    });
+    document.querySelectorAll('[data-open-news]').forEach(b => b.addEventListener('click', openNews));
+
+    (function () {
+      const s = newsRead();
+      if (s.dismissedAt && Date.now() - s.dismissedAt < 30 * 24 * 3600 * 1000) return;
+      autoTimer = setTimeout(openNews, 12000);
+    })();
+  </script>
+  <script>
+    (function () {
+      var btn = document.querySelector('.nav-toggle'), nav = document.querySelector('nav');
+      btn.addEventListener('click', function () {
+        var open = nav.classList.toggle('open');
+        btn.setAttribute('aria-expanded', String(open));
+      });
+      document.querySelectorAll('.nav-links a').forEach(function (a) {
+        a.addEventListener('click', function () { nav.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); });
+      });
+    })();
+  </script>
+</body>
+</html>
